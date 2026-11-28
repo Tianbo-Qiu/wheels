@@ -16,3 +16,4 @@ Reinventing wheels.
 | [tlv](network/tlv) | Type-length-value messages over TCP |
 | [reconnect](network/reconnect) | Reconnecting client with backoff and jitter |
 | [proxy](network/proxy) | TCP proxy with io.Copy and FIN forwarding |
+| [tee](network/tee) | Echo server tapped with TeeReader and MultiWriter |
