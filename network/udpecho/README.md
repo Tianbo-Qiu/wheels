@@ -113,7 +113,7 @@ for scanner.Scan() {
 
 **`Dial` on UDP sends nothing.** There's no handshake. It only records the peer on the socket, so it succeeds even when no server exists. After that:
 - `Write` sends to that peer, without needing an address each time.
-- **The kernel drops datagrams from anyone else.** While the client waited, `printf 'INTRUDER' | nc -u -w1 127.0.0.1 <client port>` sent a datagram straight to it, and the client never saw it.
+- **The kernel drops datagrams from anyone else.** While the client waited, `printf 'INTRUDER' | nc -u -w1 127.0.0.1 <client port>` sent a datagram straight to it, and the client never saw it. The client's port is in its first log line (`127.0.0.1:61730 → 127.0.0.1:9001`), or use `lsof -nP -iUDP@127.0.0.1` while it runs.
 - ICMP errors about that peer can be reported back (see below).
 
 **Every UDP socket is a listener.** With TCP, a listener only accepts, and data flows on separate connected sockets. UDP has one kind of socket: bound to a local port, receiving whatever arrives there. A client's port is as open as a server's, which is why the interloper could send to it. "Listen" in `ListenPacket` just means "get a socket bound to a port".
@@ -136,6 +136,8 @@ Use `Dial` when you talk to one peer, which is most clients. Use `ListenPacket` 
 
 **The deadline isn't optional.** With TCP, a dead peer eventually gives you EOF or a reset. With UDP, a lost datagram gives you *nothing*, ever. Without `SetReadDeadline`, `Read` would wait forever.
 
+**Check the scanner after the loop.** As in the tcpecho client, `Scan` returns false both when stdin ends (Ctrl-D) and when reading it fails, so `scanner.Err()` after the loop tells them apart. It's `nil` for a plain Ctrl-D.
+
 ## What Read returns
 
 ```go
@@ -147,7 +149,25 @@ n, err := conn.Read(buffer)
 //                                           errors.Is(err, os.ErrDeadlineExceeded)
 ```
 
+The client just logs both errors and moves on, which is the right default. To react differently to each, branch on them:
+
+```go
+n, err := conn.Read(buffer)
+switch {
+case err == nil:
+	log.Printf("received: %q", buffer[:n])
+case errors.Is(err, syscall.ECONNREFUSED):
+	log.Print("nothing listening on the server port (ICMP said so)")
+case errors.Is(err, os.ErrDeadlineExceeded):
+	log.Print("no reply: lost, no server, or slow; can't tell which")
+default:
+	log.Print(err)
+}
+```
+
 The `Write` before it almost never fails, even with no server. It only hands the datagram to your kernel. The ICMP reply arrives *after* `Write` has returned, so it can only show up on a later call, here the `Read`. Only a dialed socket gets it: an unconnected one has no single peer for the kernel to blame.
+
+The ICMP message is "destination unreachable" (type 3) with code 3, "port unreachable". The server machine's kernel sends it when a datagram arrives for a port nothing is bound to. It's the same ICMP protocol as ping's echo, covered in [tcping](../tcping).
 
 **"Connection refused" is a hint, not a guarantee.** With the server stopped, the same dialed socket alternated:
 
