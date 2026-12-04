@@ -18,3 +18,4 @@ Reinventing wheels.
 | [proxy](network/proxy) | TCP proxy with io.Copy and FIN forwarding |
 | [tee](network/tee) | Echo server tapped with TeeReader and MultiWriter |
 | [tcping](network/tcping) | Ping over TCP: time the handshake |
+| [udpecho](network/udpecho) | UDP echo server and dialed client |
