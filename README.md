@@ -20,3 +20,4 @@ Reinventing wheels.
 | [tcping](network/tcping) | Ping over TCP: time the handshake |
 | [udpecho](network/udpecho) | UDP echo server and dialed client |
 | [mtuprobe](network/mtuprobe) | Find the largest unfragmented UDP datagram |
+| [stopwait](network/stopwait) | Reliable byte transfer over UDP with stop-and-wait ARQ |
