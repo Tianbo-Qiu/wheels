@@ -21,3 +21,4 @@ Reinventing wheels.
 | [udpecho](network/udpecho) | UDP echo server and dialed client |
 | [mtuprobe](network/mtuprobe) | Find the largest unfragmented UDP datagram |
 | [stopwait](network/stopwait) | Reliable byte transfer over UDP with stop-and-wait ARQ |
+| [unixecho](network/unixecho) | Unix domain stream echo server with stale-socket cleanup and permissions |
