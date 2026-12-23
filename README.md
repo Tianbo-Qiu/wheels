@@ -24,3 +24,4 @@ Reinventing wheels.
 | [unixecho](network/unixecho) | Unix domain stream echo server with stale-socket cleanup and permissions |
 | [unixgram](network/unixgram) | Unix domain datagram echo server and client with bound return socket |
 | [unixpacket](network/unixpacket) | Unix domain sequenced-packet echo server and client (Linux) |
+| [unixcreds](network/unixcreds) | Authenticate local Unix socket clients with Linux SO_PEERCRED |
