@@ -26,3 +26,4 @@ Reinventing wheels.
 | [unixpacket](network/unixpacket) | Unix domain sequenced-packet echo server and client (Linux) |
 | [unixcreds](network/unixcreds) | Authenticate local Unix socket clients with Linux SO_PEERCRED |
 | [httppool](network/httppool) | HTTP/1.1 connection pooling, body draining, and Transport sizing |
+| [httpbounds](network/httpbounds) | HTTP client bounds on time, memory, status codes, and redirects |
